@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>飽和水蒸気量シミュレーション</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>飽和水蒸気量シミュレーション</h1>
+      <p class="sub">温度を変えると、空気が最大どれだけ水蒸気を含めるか（飽和水蒸気量）がどう変わるかを確認できます。</p>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <label>
+          温度 T（℃）:
+          <span id="tLabel" class="pill">20.0</span>
+        </label>
+        <input id="tSlider" type="range" min="-10" max="40" step="0.1" value="20" />
+
+        <label class="mt">
+          相対湿度 RH（%）: <span id="rhLabel" class="pill">50</span>
+          <span class="hint">（任意：実際の水蒸気量も計算）</span>
+        </label>
+        <input id="rhSlider" type="range" min="0" max="100" step="1" value="50" />
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <div class="k">飽和水蒸気圧 e<sub>s</sub>（hPa）</div>
+          <div id="es" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="k">飽和水蒸気量 ρ<sub>s</sub>（g/m³）</div>
+          <div id="rhos" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="k">実際の水蒸気圧 e（hPa）</div>
+          <div id="e" class="v">—</div>
+        </div>
+        <div class="box">
+          <div class="k">実際の水蒸気量 ρ（g/m³）</div>
+          <div id="rho" class="v">—</div>
+        </div>
+      </div>
+
+      <details class="note">
+        <summary>計算式（クリックで表示）</summary>
+        <ul>
+          <li>飽和水蒸気圧（Tetens式 0〜50℃でよく使う近似）:  
+            e<sub>s</sub>(hPa) = 6.1078 × 10<sup>(7.5T / (T+237.3))</sup></li>
+          <li>水蒸気密度（絶対湿度）: ρ(g/m³) = 216.7 × e(hPa) / (T(K))</li>
+          <li>ここでは e = RH/100 × e<sub>s</sub></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>温度と飽和水蒸気量のグラフ</h2>
+      <canvas id="chart" width="900" height="360" aria-label="chart"></canvas>
+      <p class="sub2">青い点が現在の温度です。</p>
+    </section>
+
+    <footer class="foot">
+      <small>※近似式なので厳密な気象計算ではありませんが、学習用途には十分に使えます。</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
